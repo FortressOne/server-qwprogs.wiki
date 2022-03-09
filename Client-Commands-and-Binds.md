@@ -1,4 +1,4 @@
-# Basic Commands
+# Basic Binds
 
 command(s)|description|default key
 ---|---|---
@@ -25,7 +25,7 @@ pause|Pause the game|PAUSE
 quit|Quit the game|F10
 screenshot|Take a screenshot|F12
 
-# TF-Specific Commands
+# TF-Specific Binds
 
 command(s)|description|default key
 ---|---|---
@@ -57,6 +57,53 @@ saveme|"Help me" gesture|m
 ready|Toggle ready status in prematch|F3
 weapnext|Select next weapon|MWHEELUP
 weapprev|Select previous weapon|MWHEELDOWN
+detpipe|Detonate pipebombs|
+detdispenser|Detonate dispenser|
+autoscan|Toggle autoscan|
+scane|Toggle scanning enemies|
+scanf|Toggle scanning friendlies|
+scansound|Toggle scan sound|
 
 <sup>1</sup> Depends on `setinfo owi` setting<br/>
 <sup>2</sup> Depends on `setinfo keepcells` setting
+
+# Extra commands
+
+Command|Description|Default Setting
+---|---|---
+sensitivity|Set mouse sensitivity|[1]
+m_pitch|Mouse vertical sensitivity|[0.022]/-0.022 (inverted mouse look)
+cl_nocsqc|Disable client-side mod (fancy HUD etc)|[0]/1
+fo_menu_vote|Show map voting screen|CSQC only
+fo_menu_admin|Show admin menu|CSQC only
+break|Vote to end current map
+cmd votemap <mapname>|Vote for a specific map
+cmd adminpwd <password>|Set admin password (needed for admin menu)
+cmd changeteam <1-4/auto>|Change to a specific team
+cmd changeclass <1-10>|Change to a specific class
+cmd dropammo <1-4> [amount]|Drop specific ammo
+cmd disguise last|Use last disguise
+cmd disguise none|Undisguise
+cmd disguise skin <1-9,11>|Disguise as a specific class (11 = civilian)
+cmd disguise team <1-4>|Disguise as a specific team colour
+cmd detpack <5+/cancel>|Set detpack (minimum 5 seconds) or cancel setting one
+cmd build <sentry/dispenser/cancel> |Start or stop a current build
+cmd build destroy <sentry/dispenser>|Dismantle (if close) or blow up a building
+cmd sentry rotate #|Rotate sentry a specific number of degrees (must be in range)
+cmd help|View extra server commands
+
+# Setinfos
+
+Setinfo|Description|Possible Values [Default]
+---|---|---
+owi|Old Weapon Impulses (eg RL = impulse 7)|[0]/1
+keepcells|Allows scout/med/pyro/eng/hwguy to include cells above <number> into discards, -1 disables|-1,0+ [40]
+ai|Auto-id|0 (off)/[1] (on)/2 (teammates only)/3 (enemies only)
+hitsound|Quake3-style hitsounds|0 (off)/[1] (enemy only)/2 (everyone)
+killsound|Extra sound on successful kill|0 (off)/1 (enemy only)/[2] (everyone)/3 (including self)
+ec/exec_class|Execute <classname>.cfg on class change|[0]/1
+em/exec_map|Execute maps/default.cfg followed by maps/<mapname>.cfg on map change|[0]/1
+smt|Allow spy to choose target colour when disguising|[0]/1
+nt|Disable gren timer|[0] (off)/1 (No timers)/2 (No timer sounds)
+sb|Status bar line offset from top of screen for text huds (ezquake or cl_nocsqc 1)|[50]
+sbflaginfo|Display flag (and button) info on text huds|0 (off)/1 (after tips)/[2] (always)
